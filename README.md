@@ -3,7 +3,7 @@
 [![Backend CI](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/frontend-ci.yml)
 [![Docker Build & Push](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/ddemi-ssena/PROPEL-AI-Performance/actions/workflows/docker-publish.yml)
-![License](https://img.shields.io/github/license/USERNAME/KUTUP)
+![License](https://img.shields.io/github/license/ddemi-ssena/PROPEL-AI-Performance)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Node](https://img.shields.io/badge/node-18%2B-green)
 
@@ -168,8 +168,8 @@ KUTUP/
 ### Quick Start (Docker)
 
 ```bash
-git clone https://github.com/USERNAME/KUTUP.git
-cd KUTUP
+git clone https://github.com/ddemi-ssena/PROPEL-AI-Performance.git
+cd PROPEL-AI-Performance
 docker-compose up -d
 ```
 
@@ -275,5 +275,4 @@ MIT License
 
 ## 📬 Contact
 
-Maintained by **KUTUP Team**
-Questions? Open an issue 🚀
+Maintained by **[Şerife Sena Özişci](https://github.com/ddemi-ssena)**. Questions or feedback? Open an issue.
