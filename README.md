@@ -56,7 +56,7 @@ Traditional systems struggle with:
 
 ✅ Quantifiable KPIs & objective analytics
 ✅ Unified performance data platform
-✅ Predictive AI models (forecasting & risk detection)
+✅ Predictive risk models (burnout, resignation & performance drop)
 ✅ Open‑source & SME‑friendly
 ✅ Clean, role‑based UX people actually enjoy
 
@@ -74,11 +74,11 @@ Traditional systems struggle with:
 
 ### 🤖 AI / ML Capabilities
 
-* Performance forecasting (Prophet)
-* Risk detection (Random Forest)
-* Anomaly detection (Isolation Forest)
+* Risk prediction for burnout, resignation and performance drop (Random Forest, HistGradientBoosting, stacking ensemble)
+* Time-aware KPI features: lags, 4-week rolling averages, trends and team-relative scores
+* LLM-based weekly feedback analysis with a local Llama 3 model via Ollama (structured JSON output)
+* Turkish BERT sentiment scoring for pulse surveys
 * AI‑generated development recommendations
-* Employee clustering & segmentation
 
 ### 🔐 Security & Compliance
 
@@ -105,8 +105,8 @@ Traditional systems struggle with:
 * **SQLAlchemy 2.0** – ORM
 * **Pydantic** – Data validation
 * **JWT (python‑jose)** – Auth
-* **Prophet** – Time‑series forecasting
-* **scikit‑learn** – ML models
+* **scikit‑learn, LightGBM, XGBoost** – ML models
+* **Ollama (Llama 3) / Hugging Face Transformers** – LLM and NLP
 * **Docker** – Containerization
 
 ### Frontend
@@ -134,7 +134,7 @@ KUTUP follows a clean layered architecture:
 * **Client Layer**: Vue.js dashboards
 * **API Layer**: FastAPI REST services
 * **Business Logic Layer**: Services
-* **ML Layer**: Forecasting, classification, anomaly detection
+* **ML Layer**: Risk classification, LLM feedback analysis, sentiment scoring
 * **Data Layer**: PostgreSQL via SQLAlchemy
 
 ---
@@ -193,12 +193,14 @@ Authorization: Bearer <token>
 
 ## 🤖 Machine Learning Models
 
-| Model            | Purpose                 |
-| ---------------- | ----------------------- |
-| Prophet          | Performance forecasting |
-| Random Forest    | Risk classification     |
-| Isolation Forest | Anomaly detection       |
-| K‑Means          | Talent segmentation     |
+| Model | Purpose |
+| --- | --- |
+| Random Forest / HistGradientBoosting | Baseline risk classifiers |
+| Stacking (LightGBM + XGBoost + Random Forest → Logistic Regression) | Burnout, resignation and performance-drop risk |
+| Llama 3 via Ollama | Structured analysis of weekly feedback |
+| `savasy/bert-base-turkish-sentiment-cased` | Sentiment scoring for pulse surveys |
+
+Models are evaluated on a time-based split that holds out the most recent weeks.
 
 ---
 
